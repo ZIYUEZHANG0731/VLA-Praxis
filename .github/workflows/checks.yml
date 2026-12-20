@@ -1,0 +1,30 @@
+name: Research checks
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  offline:
+    name: Synthetic checks on Python ${{ matrix.python }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.10", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Run offline examples, tests and site checks
+        run: python -X utf8 -I -S -B tests/run.py
+      - name: Exercise trajectory filtering on a synthetic episode
+        if: matrix.python == '3.13'
+        run: |
+          python -m pip install --only-binary=:all: numpy==2.2.6
+          python -X utf8 -I -B experience/verify_segments.py
