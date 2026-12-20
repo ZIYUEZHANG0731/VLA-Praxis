@@ -1,0 +1,22 @@
+{
+  "K": 320,
+  "agent_model_bindings": {
+    "b": "example_student",
+    "with_memory": "example_student"
+  },
+  "agent_repeats": {
+    "b": 2,
+    "with_memory": 1
+  },
+  "flywheel": false,
+  "harness": "example",
+  "memory": {
+    "M_eval": ["with_memory"],
+    "empty": ["b"]
+  },
+  "transfer": {
+    "agent_repeats": {"b": 1},
+    "suite": "libero_spatial_swap"
+  },
+  "wall_limit_s": 600
+}

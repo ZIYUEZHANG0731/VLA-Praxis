@@ -1,0 +1,22 @@
+{
+  "reset_pool": null,
+  "pause_below_bytes": null,
+  "grad_norm_limit": 1.5,
+  "grad_patience": 2,
+  "overrides": {
+    "actor.model.model_path": null,
+    "actor.model.openpi_data.norm_stats_path": null,
+    "actor.seed": null,
+    "env.train.seed": null,
+    "runner.logger.log_path": null,
+    "runner.resume_dir": null,
+    "runner.max_steps": null,
+    "runner.save_interval": null,
+    "env.train.total_num_envs": null,
+    "env.train.rollout_epoch": null,
+    "algorithm.group_size": null,
+    "algorithm.update_epoch": null,
+    "actor.micro_batch_size": null,
+    "actor.global_batch_size": null
+  }
+}

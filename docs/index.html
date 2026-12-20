@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VLA Praxis · Recursive self-improvement for robot-use agents and VLA policies</title>
+<meta name="description" content="Watch a robot-use agent teach a π0.5 policy in LIBERO simulation. Compare demonstrations, takeovers, solo performance and skill regressions in nine synchronized video cases.">
+<meta name="color-scheme" content="light">
+<link rel="stylesheet" href="assets/site.css?v=62aaf7f138">
+</head>
+<body>
+<a href="#main" class="skip"><span lang="zh">跳到正文</span><span lang="en">Skip to content</span></a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="brand" href="#top">VLA Praxis<span>v1.0</span></a>
+    <nav class="toc" aria-label="Sections">
+      <a href="#system"><span lang="zh">系统</span><span lang="en">System</span></a>
+      <a href="#teacher"><span lang="zh">教师</span><span lang="en">Teacher</span></a>
+      <a href="#student"><span lang="zh">学生</span><span lang="en">Student</span></a>
+      <a href="#rounds"><span lang="zh">两轮</span><span lang="en">Two rounds</span></a>
+      <a href="#budget"><span lang="zh">配方对照</span><span lang="en">Fixed budget</span></a>
+      <a href="#limits"><span lang="zh">边界</span><span lang="en">Limits</span></a>
+      <a href="#resources"><span lang="zh">资料</span><span lang="en">Resources</span></a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">EN</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<!-- ======================= HERO ======================= -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div>
+      <h1>VLA Praxis</h1>
+      <p class="sub" lang="zh">面向机器人操作智能体与视觉语言动作策略的递归自我改进研究</p>
+      <p class="sub" lang="en">Towards recursive self-improvement in robot-use agents and vision-language-action policies</p>
+      <p class="q" lang="zh">机器人一次都没做成的任务，能靠示范学会吗？</p>
+      <p class="q" lang="en">Can a robot learn a task it has never solved on its own?</p>
+      <p class="lede" lang="zh">π0.5 在 LIBERO 仿真中尝试了十项任务，有四项一次都没成功。智能体为这四项补充示范。训练后，撤去教师，学生独立完成过其中三项。</p>
+      <p class="lede" lang="en">In LIBERO simulation, the π0.5 base policy collected no successful attempts on four of ten tasks. A tool-using agent demonstrated those four. After training, the student solved three of them at least once without the teacher.</p>
+      <div class="hero-actions">
+        <button type="button" class="btn" id="watch" aria-haspopup="dialog" aria-controls="film">
+          <svg width="14" height="16" viewBox="0 0 14 16" aria-hidden="true"><path fill="currentColor" d="M1 1l12 7-12 7z"/></svg>
+          <span lang="zh">观看研究演示</span><span lang="en">Watch the film</span>
+          <span class="mono duration">03:19</span>
+        </button>
+        <a href="https://github.com/ZIYUEZHANG0731/VLA-Praxis"><span lang="zh">在 GitHub 查看代码</span><span lang="en">View code on GitHub</span> ↗</a>
+      </div>
+      <ul class="findings">
+        <li>
+          <b class="num">501<small>/800</small></b>
+          <span lang="zh">第一代学生的独立成功数。只用自身成功经验训练时为 378/800</span>
+          <span lang="en">Solo successes with demonstrations, up from 378/800 with self-collection alone</span>
+          <em class="scope" lang="zh">独立测试</em><em class="scope" lang="en">Solo test</em>
+        </li>
+        <li>
+          <b class="num">148<small>→110</small></b>
+          <span lang="zh">学生参与第二轮采集后，教师少接管了 38 次</span>
+          <span lang="en">Teacher takeovers fell by 38 when the student returned for round two</span>
+          <em class="scope" lang="zh">配对采集</em><em class="scope" lang="en">Paired trials</em>
+        </li>
+        <li>
+          <b class="num">30<small>/30</small></b>
+          <span lang="zh">三组布局变化测试中，加入示范的策略成功率均更高</span>
+          <span lang="en">Comparisons favoring demonstrations across three tests with new layouts</span>
+          <em class="scope" lang="zh">事后汇总</em><em class="scope" lang="en">Post hoc count</em>
+        </li>
+      </ul>
+    </div>
+    <div>
+      <div class="vp" id="hero-vp">
+        <div class="vp-head">
+          <span class="t" lang="zh">把碗放到抽屉柜顶 · 中途接管</span>
+          <span class="t" lang="en">Place the bowl on the cabinet top · takeover</span>
+          <span class="m" lang="zh">LIBERO 仿真录像 · 首轮采集</span>
+          <span class="m" lang="en">LIBERO simulation · first collection</span>
+        </div>
+        <video id="hero-video" controls muted playsinline preload="auto" data-media="case-05-02" aria-label="Takeover episode recording"></video>
+        <div class="ribbon" id="hero-ribbon"><i class="s" style="left:0;width:51.6%"></i><i class="t" style="left:51.6%;width:48.4%"></i><span class="head" style="left:0"></span></div>
+        <div class="ribbon-scale num" style="position:relative"><span>0</span><span style="position:absolute;left:51.6%;transform:translateX(-50%)"><span lang="zh">交接 · 第 320 步</span><span lang="en">Handoff · step 320</span></span><span>620</span></div>
+        <div class="vp-foot">
+          <span id="hero-who" class="who s"><span lang="zh">学生 π0.5 执行</span><span lang="en">Student π0.5 acting</span></span>
+          <button type="button" id="hero-retry" hidden><span lang="zh">录像加载失败，重试</span><span lang="en">Clip unavailable. Retry</span></button>
+          <span class="clock" id="hero-clock">0 / 620</span>
+          <span class="speed"><span lang="zh">原速 20 Hz</span><span lang="en">Real time, 20 Hz</span></span>
+        </div>
+      </div>
+      <p class="note" lang="zh">蓝色是学生的尝试，橙色是教师接手后的动作。教师把碗放上柜顶，系统只把交接后的片段用于接管训练。</p>
+      <p class="note" lang="en">Blue marks the student's attempt. In orange, the teacher takes over and places the bowl on the cabinet. Only the teacher's segment enters takeover training.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 1 · SYSTEM ======================= -->
+<section class="ch" id="system">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">01</div>
+      <div>
+        <h2 lang="zh">从示范到独立操作</h2>
+        <h2 lang="en">From demonstration to solo control</h2>
+        <p class="intro" lang="zh">本项目把智能体接入 LIBERO，记录每步动作由谁执行，筛选可用于训练的片段。学生接受独立评测后，再参与下一轮采集。点击下方流程图的阶段，查看每一步的实现。</p>
+        <p class="intro" lang="en">This project connects a tool-using agent to LIBERO, tracks who took each action and selects segments for training. The student takes a solo test, then returns for another round of collection. Select a stage below to explore the implementation.</p>
+      </div>
+    </div>
+
+    <div class="body-grid">
+      <div></div>
+      <div class="grid3" id="threads">
+        <div>
+          <h4>VLA</h4>
+          <p class="note" lang="zh"><b>视觉语言动作策略。</b>根据指令、主视与腕部图像和机器人状态直接输出动作。所有学生都从同一个 π0.5 基础模型出发。</p>
+          <p class="note" lang="en"><b>Vision-language-action policy.</b> Maps an instruction, two camera views and robot state directly to actions. Every student starts from the same π0.5 base model.</p>
+        </div>
+        <div>
+          <h4>RUA</h4>
+          <p class="note" lang="zh"><b>机器人操作智能体。</b>看画面、做规划、调用感知工具、动作脚本和 VLA 策略，再观察结果。它从头示范，或在学生用完规定步数后接手。</p>
+          <p class="note" lang="en"><b>Robot-use agent.</b> Reads the scene, plans, calls perception tools, action scripts and the VLA policy, then observes the result. It demonstrates from reset or takes over once the student exhausts its step allowance.</p>
+        </div>
+        <div>
+          <h4>Robot RSI</h4>
+          <p class="note" lang="zh"><b>机器人递归自我改进。</b>我们检验学到的能力如何影响下一轮采集，以及新经验能否改善下一代的独立操作。</p>
+          <p class="note" lang="en"><b>Robot recursive self-improvement.</b> We test whether learned skills change the next collection and whether new experience improves the next student's solo performance.</p>
+        </div>
+      </div>
+    </div>
+
+    <figure class="arch fig" id="arch">
+      <div class="toolbar">
+        <div class="seg" role="group" aria-label="Architecture stage" id="arch-seg">
+          <button type="button" aria-pressed="true" data-stage="all"><span lang="zh">全部</span><span lang="en">All</span></button>
+          <button type="button" aria-pressed="false" data-stage="collect"><span lang="zh">1 采集</span><span lang="en">1 Collect</span></button>
+          <button type="button" aria-pressed="false" data-stage="train"><span lang="zh">2 构建与训练</span><span lang="en">2 Build and train</span></button>
+          <button type="button" aria-pressed="false" data-stage="eval"><span lang="zh">3 独立评测</span><span lang="en">3 Solo test</span></button>
+          <button type="button" aria-pressed="false" data-stage="loop"><span lang="zh">4 回到采集</span><span lang="en">4 Back to collection</span></button>
+        </div>
+        <div class="legend" style="margin:0">
+          <span><i style="background:#fff;box-shadow:0 0 0 1.6px var(--ink) inset"></i><span lang="zh">本项目实现</span><span lang="en">Built in this project</span></span>
+          <span><i style="background:var(--paper);box-shadow:0 0 0 1px var(--muted) inset"></i><span lang="zh">已有模型与框架</span><span lang="en">Existing model or framework</span></span>
+          <span><i style="background:var(--teacher)"></i><span lang="zh">教师动作</span><span lang="en">Teacher actions</span></span>
+          <span><i style="background:var(--student)"></i><span lang="zh">学生动作与经验</span><span lang="en">Student actions and experience</span></span>
+        </div>
+      </div>
+      <div id="arch-svg" tabindex="0"></div>
+      <div class="arch-detail">
+        <div id="arch-text"></div>
+        <div id="arch-num"></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<!-- ======================= 2 · TEACHER ======================= -->
+<section class="ch" id="teacher">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">02</div>
+      <div>
+        <h2 lang="zh">教师如何示范和接管</h2>
+        <h2 lang="en">How the teacher demonstrates and takes over</h2>
+        <p class="intro" lang="zh">教师可以从头示范，也可以在学生用完规定步数时接手。接手时，教师根据当前画面重新定位物体，继续执行同一项任务。拖动进度条，可以按动作步数对齐两段录像。</p>
+        <p class="intro" lang="en">The teacher can demonstrate the entire task or take over when the student runs out of steps. At handoff it locates the objects again in the current view and continues the task. Drag the slider to align both clips by action step.</p>
+      </div>
+    </div>
+
+    <div class="player" id="p-teacher">
+      <div class="case-tabs" role="group">
+        <button type="button" aria-pressed="true" data-case="bowl"><span lang="zh">把碗放到抽屉柜顶</span><span lang="en">Bowl onto the cabinet top</span><small lang="zh">接管成功，从头示范未完成</small><small lang="en">Takeover succeeds, demonstration does not</small></button>
+        <button type="button" aria-pressed="false" data-case="cheese"><span lang="zh">把奶油奶酪放到碗上</span><span lang="en">Cream cheese onto the bowl</span><small lang="zh">从头示范成功，接管未完成</small><small lang="en">Demonstration succeeds, takeover does not</small></button>
+        <button type="button" aria-pressed="false" data-case="plate"><span lang="zh">把盘子推到炉灶前</span><span lang="en">Push the plate to the stove</span><small lang="zh">比较长回合中的两种控制方式</small><small lang="en">Long-horizon control comparison</small></button>
+      </div>
+      <div class="grid2" data-slot="views"></div>
+      <div class="ctl" data-slot="ctl"></div>
+      <div class="case-meta" data-slot="meta"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 3 · STUDENT ======================= -->
+<section class="ch" id="student">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">03</div>
+      <div>
+        <h2 lang="zh">撤去教师，学生能做什么？</h2>
+        <h2 lang="en">What can the student do alone?</h2>
+        <p class="intro" lang="zh">十项任务的目标不变，物体换了位置。100 个初态各重复 8 次，每种策略共测 800 回合。测试场景不参与训练和选模。机器人只依靠学生策略执行，不能调用教师、规划器或教师记忆。</p>
+        <p class="intro" lang="en">The test moves objects while keeping the same ten goals. Each policy runs eight trials per starting state across 100 states, for 800 episodes. Test scenes stay out of training and model selection. The student acts alone, without the teacher, planner or teacher memory.</p>
+      </div>
+    </div>
+
+    <figure class="two fig" id="fig-frozen">
+      <div>
+        <h3 lang="zh">同一组测试中的独立成功数</h3>
+        <h3 lang="en">Solo successes on the same test</h3>
+        <div class="score">
+          <span lang="zh">只用自身成功经验</span><span lang="en">Self-collected successes only</span>
+          <b class="num">378/800</b>
+          <meter value="378" max="800" aria-hidden="true"></meter>
+        </div>
+        <div class="score">
+          <span lang="zh">纯 GRPO</span><span lang="en">GRPO only</span>
+          <b class="num">387/800</b>
+          <meter value="387" max="800" aria-hidden="true"></meter>
+        </div>
+        <div class="score student">
+          <span lang="zh">加入教师示范的第一代学生</span><span lang="en">First student with demonstrations</span>
+          <b class="num">501/800</b>
+          <meter value="501" max="800" aria-hidden="true"></meter>
+        </div>
+        <div class="score student">
+          <span lang="zh">第一代追加 80 步 GRPO</span><span lang="en">First student + 80 GRPO updates</span>
+          <b class="num">591/800</b>
+          <meter value="591" max="800" aria-hidden="true"></meter>
+        </div>
+      </div>
+      <figcaption>
+        <h3 lang="zh">与仅自采相比，多完成 123 次</h3>
+        <h3 lang="en">123 more successes than self-collection alone</h3>
+        <p lang="zh">从同一基础模型出发，保持训练帧数相同，第一代把一半自采经验换成教师示范。事后按训练覆盖分组，原本缺少成功样本的四项任务从 0/320 提升到 <b>134/320（41.88%）</b>，其余六项合计少成功 11 次。示范也扩大了任务覆盖面，无法单独估计教师推理的贡献。</p>
+        <p lang="en">Starting from the same base with the same frame count, the first student replaced half the self-collected experience with demonstrations. A post hoc split showed a gain from 0/320 to <b>134/320 (41.88%)</b> on four tasks missing from self-collection. The other six lost 11 successes in total. Broader coverage and teacher reasoning are hard to separate.</p>
+        <p lang="zh">第一代独立成功率为 <b>62.63%</b>，比纯 GRPO 高 14.25 个百分点。沿第一代继续做强化学习，成功率达到 <b>73.88%</b>。这条分支与下节的第二代重训分开进行，训练预算不同。</p>
+        <p lang="en">The first student reached <b>62.63%</b>, 14.25 percentage points above GRPO alone. Continuing that student with GRPO reached <b>73.88%</b>. This branch and the second generation below used different training budgets.</p>
+      </figcaption>
+    </figure>
+
+    <div class="player" id="p-student">
+      <h3 lang="zh">同一初态，四位学生</h3>
+      <h3 lang="en">One start, four students</h3>
+      <div class="case-tabs" role="group">
+        <button type="button" aria-pressed="true" data-case="cab"><span lang="zh">把碗放到抽屉柜顶</span><span lang="en">Bowl onto the cabinet top</span><small lang="zh">学过教师动作的两位完成</small><small lang="en">The two teacher-trained students finish</small></button>
+        <button type="button" aria-pressed="false" data-case="stove"><span lang="zh">把碗放到炉灶上</span><span lang="en">Bowl onto the stove</span><small lang="zh">两位对照学生完成</small><small lang="en">The two controls finish</small></button>
+      </div>
+      <div class="grid4" data-slot="views"></div>
+      <div class="ctl" data-slot="ctl"></div>
+      <div class="case-meta" data-slot="meta"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 4 · TWO ROUNDS ======================= -->
+<section class="ch" id="rounds">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">04</div>
+      <div>
+        <h2 lang="zh">让学生再试一轮</h2>
+        <h2 lang="en">The student returns for round two</h2>
+        <p class="intro" lang="zh">第一轮让基础模型先试，第二轮换成第一代学生。按任务、登记初态和交接步数上限匹配，两轮共有 148 对可比较的回合。研究者合并两轮经验，从同一基础模型训练第二代学生。</p>
+        <p class="intro" lang="en">The base policy acts first in round one and the first student in round two. We matched 148 pairs by task, registered start and handoff limit. The second student trains from the same base model on experience pooled across both rounds.</p>
+      </div>
+    </div>
+
+    <div class="two fig">
+      <figure>
+        <h3 lang="zh">教师接管次数</h3>
+        <h3 lang="en">Teacher takeovers</h3>
+        <div class="score">
+          <span lang="zh">第一轮</span><span lang="en">Round one</span>
+          <b class="num">148/148</b>
+          <meter value="148" max="148" aria-hidden="true"></meter>
+        </div>
+        <div class="score teacher">
+          <span lang="zh">第二轮</span><span lang="en">Round two</span>
+          <b class="num">110/148</b>
+          <meter value="110" max="148" aria-hidden="true"></meter>
+        </div>
+        <figcaption>
+          <p lang="zh">第二轮学生在交接前独立完成了 38 次。算上教师接手后完成的任务，总成功数从 35 次升到 73 次。两轮的教师动作策略也有变化。</p>
+          <p lang="en">The student finished 38 times before handoff in round two. Including teacher rescues, successes rose from 35 to 73. The teacher's action policy also changed between rounds.</p>
+        </figcaption>
+      </figure>
+      <figure>
+        <h3 lang="zh">学生独立成功数</h3>
+        <h3 lang="en">Solo successes</h3>
+        <div class="score">
+          <span lang="zh">第一代</span><span lang="en">First generation</span>
+          <b class="num">501/800</b>
+          <meter value="501" max="800" aria-hidden="true"></meter>
+        </div>
+        <div class="score student">
+          <span lang="zh">第二代</span><span lang="en">Second generation</span>
+          <b class="num">546/800</b>
+          <meter value="546" max="800" aria-hidden="true"></meter>
+        </div>
+        <figcaption>
+          <p lang="zh">第二代多完成了 45 次。分开看，五项任务改善，三项持平，<strong>两项出现技能回退</strong>。例如，把碗放到抽屉柜顶这项任务，第二代比第一代更容易失败。</p>
+          <p lang="en">The second student scored 45 more successes. Five tasks improved, three held steady and <strong>two regressed</strong>. The second student was less reliable at placing a bowl on the cabinet, for example.</p>
+        </figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 5 · FIXED BUDGET ======================= -->
+<section class="ch" id="budget">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">05</div>
+      <div>
+        <h2 lang="zh">复习旧技能的代价</h2>
+        <h2 lang="en">The cost of retaining old skills</h2>
+        <p class="intro" lang="zh">两代学生的训练量不同。另一组实验固定采样量和更新次数，考察教师示范和原任务复习各自的作用。四种训练配方各训练五次，全部从同一个基础模型出发。</p>
+        <p class="intro" lang="en">The two generations trained on different amounts of data. A separate experiment held the sample count and update count fixed, varying demonstrations and replay of original tasks. Each of four training recipes ran five times from the same base model.</p>
+      </div>
+    </div>
+    <div class="two fig effects">
+      <div>
+        <h3 lang="zh">示范补足缺失的经验</h3>
+        <h3 lang="en">Demonstrations fill gaps</h3>
+        <p lang="zh">不加复习时，加入示范使 Goal 换位开发集的平均成功率提高了 <b>26.4 个百分点</b>。在三组布局变化测试中，有复习和无复习两种条件下，30 次比较都支持加入示范。</p>
+        <p lang="en">Without replay, demonstrations raised average success by <b>26.4 percentage points</b> on the Goal Swap development set. Across three tests with changed layouts, all 30 comparisons favored demonstrations, both with and without replay.</p>
+        <p class="note" lang="zh">这是事后汇总。多次比较共用模型和测试场景，不能视作 30 次独立重复。</p>
+        <p class="note" lang="en">This post hoc count reuses models and test scenes across comparisons. The 30 results are dependent.</p>
+      </div>
+      <div>
+        <h3 lang="zh">复习保住了部分旧技能</h3>
+        <h3 lang="en">Replay helps retain earlier skills</h3>
+        <p lang="zh">固定示范比例后，用原任务成功经验替换部分自采数据。五个种子平均下来，原版 Goal 和 Spatial 成功率分别提高 39.4 和 22.6 个百分点，独立新布局提高了 <b>8.6 个百分点</b>，Goal 换位开发集却<strong>下降了 4.8 个百分点</strong>。</p>
+        <p lang="en">At a fixed demonstration share, replay replaced some self-collected data. Across five seeds, success rose by 39.4 percentage points on original Goal, 22.6 on Spatial and <b>8.6 on independently held-out layouts</b>. On the Goal Swap development set, success <strong>fell by 4.8 points</strong>.</p>
+        <p class="note" lang="zh">训练量相同，采集成本与各任务的样本占比仍可能不同。</p>
+        <p class="note" lang="en">Even with a fixed training budget, collection costs and the mix of tasks can differ.</p>
+      </div>
+    </div>
+
+    <div class="player" id="p-budget">
+      <h3 lang="zh">同一起点下的策略对照</h3>
+      <h3 lang="en">Policy comparisons from the same start</h3>
+      <div class="case-tabs" role="group">
+        <button type="button" aria-pressed="true" data-case="stove"><span lang="zh">打开炉灶</span><span lang="en">Turn on the stove</span><small lang="zh">复习组保住了旧技能</small><small lang="en">Replay preserves an earlier skill</small></button>
+        <button type="button" aria-pressed="false" data-case="plate"><span lang="zh">把碗放到盘子上</span><span lang="en">Bowl onto the plate</span><small lang="zh">换位后复习组失败</small><small lang="en">Replay fails on a swapped layout</small></button>
+        <button type="button" aria-pressed="false" data-case="newR"><span lang="zh">新布局 · 碗放上柜顶</span><span lang="en">New layout · bowl onto cabinet</span><small lang="zh">重排已有关系，学生完成</small><small lang="en">Known relations rearranged</small></button>
+        <button type="button" aria-pressed="false" data-case="newU"><span lang="zh">新布局 · 推盘子</span><span lang="en">New layout · push the plate</span><small lang="zh">引入新关系，学生退步</small><small lang="en">Regression on a new relation</small></button>
+      </div>
+      <div class="grid2" data-slot="views"></div>
+      <div class="ctl" data-slot="ctl"></div>
+      <div class="case-meta" data-slot="meta"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 6 · LIMITS ======================= -->
+<section class="ch" id="limits">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">06</div>
+      <div>
+        <h2 lang="zh">结论的边界</h2>
+        <h2 lang="en">Limits of the study</h2>
+        <p class="intro" lang="zh">学生能参与下一轮采集，新经验也进入了下一代训练。何时交接、保留哪些经验、何时重新训练，仍由研究者决定。</p>
+        <p class="intro" lang="en">The student contributes to the next collection and new experience reaches the next generation. Researchers still decide when to hand off, which experience to keep and when to retrain.</p>
+      </div>
+    </div>
+    <div class="body-grid">
+      <div></div>
+      <div class="two">
+        <ul class="limits" id="limits-list">
+          <li>
+            <b lang="zh">仅在仿真中验证</b><b lang="en">Simulation only</b>
+            <span lang="zh">测试改变了已有任务中的物体布局。真机操作与全新任务的效果仍待验证。</span>
+            <span lang="en">The tests rearranged objects in existing LIBERO tasks. Performance on physical robots and entirely new tasks remains untested.</span>
+          </li>
+          <li>
+            <b lang="zh">换到其他任务，排名可能变化</b><b lang="en">Rankings can change across tasks</b>
+            <span lang="zh">在另一次 Spatial 换位测试中，第一代学生的成功率低于纯 GRPO。这组测试曾补测一个回合，结果仅作描述。</span>
+            <span lang="en">On a separate Spatial Swap test, the first student scored below GRPO alone. This panel included one rerun and is descriptive.</span>
+          </li>
+          <li>
+            <b lang="zh">两轮的条件有差异</b><b lang="en">Conditions changed across rounds</b>
+            <span lang="zh">配对场景的家具位置和动作噪声有差异。第二代使用了更多训练数据，无法单独估计多采一轮的收益。</span>
+            <span lang="en">Furniture poses and action noise differed within matched trials. The second generation also used more training data, so the effect of an extra round is hard to isolate.</span>
+          </li>
+        </ul>
+        <div>
+          <h3 lang="zh">学生能学会何时求助吗？</h3>
+          <h3 lang="en">Can the student learn when to ask for help?</h3>
+          <p lang="zh">下一步可以固定教师和采集预算，从同一仿真状态分别测试学生继续尝试和教师接手。再比较按步数交接与学生主动求助，同时跟踪独立成功率、接管次数和旧技能回退。</p>
+          <p lang="en">A follow-up experiment could hold the teacher and collection budget fixed, then test continued student control and teacher takeover from the same simulator state. Comparing timed handoffs with student requests would show how each affects solo success, teacher use and retention.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= 7 · RESOURCES ======================= -->
+<section class="ch" id="resources">
+  <div class="wrap">
+    <div class="ch-head">
+      <div class="ch-no">07</div>
+      <div>
+        <h2 lang="zh">项目资料</h2>
+        <h2 lang="en">Project resources</h2>
+      </div>
+    </div>
+    <div class="res">
+      <div>
+        <h3 lang="zh">代码与引用</h3>
+        <h3 lang="en">Code and citation</h3>
+        <p class="note" lang="zh">查看采集与接管、监督微调、GRPO 后训练和独立评测的实现。无需模型即可运行采样审计与配对统计示例。原创代码和配套软件文档采用 MIT 许可。</p>
+        <p class="note" lang="en">Explore collection, handoffs, supervised fine-tuning, GRPO and solo evaluation. Run the sampling audit and statistics examples without a model. The MIT License covers original code and its software documentation.</p>
+        <div class="resource-links">
+          <a class="btn" href="https://github.com/ZIYUEZHANG0731/VLA-Praxis"><span lang="zh">项目仓库</span><span lang="en">Repository</span> ↗</a>
+          <a href="https://github.com/ZIYUEZHANG0731/VLA-Praxis/blob/main/LICENSE"><span lang="zh">MIT 许可</span><span lang="en">MIT License</span></a>
+          <a href="https://github.com/ZIYUEZHANG0731/VLA-Praxis/blob/main/CITATION.cff"><span lang="zh">引用项目</span><span lang="en">Cite this project</span></a>
+        </div>
+      </div>
+      <div>
+        <h3 lang="zh">关于这些录像</h3>
+        <h3 lang="en">About the recordings</h3>
+        <p class="note" lang="zh">9 组案例包含 22 段 LIBERO 仿真录像。画面经 LapSRN 放大两倍，较长录像标明了抽帧比例，时钟仍按原始动作步数计时。案例用于展示策略差异，成功率来自完整评测。</p>
+        <p class="note" lang="en">Nine comparisons feature 22 LIBERO simulation clips upscaled 2× with LapSRN. Longer clips show the sampling stride and keep the original action clock. The clips illustrate differences between policies. Success rates come from the full evaluations.</p>
+        <a href="assets/VLA-Praxis-Showcase-1080p.mp4"><span lang="zh">直接观看中文配音影片</span><span lang="en">Open the Mandarin film</span> · 1080p</a>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<dialog id="film" aria-labelledby="film-title">
+  <div class="film-head">
+    <strong id="film-title"><span lang="zh">VLA Praxis · 研究演示</span><span lang="en">VLA Praxis · Research film</span></strong>
+    <span class="mono" lang="zh">中文配音 · 1080p</span><span class="mono" lang="en">Mandarin · 1080p</span>
+    <form method="dialog"><button type="submit" autofocus><span lang="zh">关闭</span><span lang="en">Close</span> ×</button></form>
+  </div>
+  <video id="showcase" playsinline preload="none" controls src="assets/VLA-Praxis-Showcase-1080p.mp4"></video>
+  <p id="film-error" hidden><span lang="zh">视频无法在此播放。</span><span lang="en">Playback unavailable.</span> <a href="assets/VLA-Praxis-Showcase-1080p.mp4"><span lang="zh">打开影片文件</span><span lang="en">Open the video file</span></a></p>
+</dialog>
+<footer>
+  <div class="wrap" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <span>VLA Praxis v1.0 · LIBERO simulation</span>
+    <span lang="zh">字体 <a href="assets/fonts/OFL.txt">Mona Sans · SIL OFL 1.1</a>。</span>
+    <span lang="en">Typeface <a href="assets/fonts/OFL.txt">Mona Sans · SIL OFL 1.1</a>.</span>
+  </div>
+</footer>
+
+<script type="application/json" id="data">{
+  "media": {
+    "case-01-01": {"frames": 127, "steps": 127, "success": true, "size": [512, 512]},
+    "case-05-02": {"frames": 620, "steps": 620, "success": true, "size": [512, 512]},
+    "case-05-01": {"frames": 736, "steps": 2206, "success": false, "size": [512, 512], "stride": 3, "src_frames": 2206},
+    "case-06-01": {"frames": 182, "steps": 182, "success": true, "size": [512, 512]},
+    "case-06-02": {"frames": 842, "steps": 842, "success": false, "size": [512, 512]},
+    "case-07-01": {"frames": 1249, "steps": 9985, "success": false, "size": [512, 512], "stride": 8, "src_frames": 9985},
+    "case-07-02": {"frames": 967, "steps": 2899, "success": true, "size": [512, 512], "stride": 3, "src_frames": 2899},
+    "case-01-02": {"frames": 137, "steps": 137, "success": true, "size": [512, 512]},
+    "case-01-03": {"frames": 1000, "steps": 1000, "success": false, "size": [512, 512]},
+    "case-01-04": {"frames": 1000, "steps": 1000, "success": false, "size": [512, 512]},
+    "case-02-01": {"frames": 1000, "steps": 1000, "success": false, "size": [512, 512]},
+    "case-02-02": {"frames": 1000, "steps": 1000, "success": false, "size": [512, 512]},
+    "case-02-03": {"frames": 182, "steps": 182, "success": true, "size": [512, 512]},
+    "case-02-04": {"frames": 121, "steps": 121, "success": true, "size": [512, 512]},
+    "case-28-01": {"frames": 321, "steps": 320, "success": false, "size": [992, 576]},
+    "case-28-02": {"frames": 65, "steps": 64, "success": true, "size": [992, 576]},
+    "case-29-01": {"frames": 112, "steps": 111, "success": true, "size": [992, 576]},
+    "case-29-02": {"frames": 1001, "steps": 1000, "success": false, "size": [992, 576]},
+    "case-31-01": {"frames": 1001, "steps": 1000, "success": false, "size": [992, 576]},
+    "case-31-02": {"frames": 103, "steps": 102, "success": true, "size": [992, 576]},
+    "case-32-01": {"frames": 90, "steps": 89, "success": true, "size": [992, 576]},
+    "case-32-02": {"frames": 1001, "steps": 1000, "success": false, "size": [992, 576]}
+  }
+}</script>
+<script src="assets/site.js?v=bc66a88e65"></script>
+</body>
+</html>

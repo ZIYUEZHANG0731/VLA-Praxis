@@ -1,0 +1,7 @@
+component	upstream	commit
+RLinf	https://github.com/RLinf/RLinf.git	2348ece3df113874671478be1360ae3115b346e3
+LIBERO	https://github.com/RLinf/LIBERO.git	a8323074d93a09e32bd898630a70531b1f51bc77
+LIBERO-PRO	https://github.com/RLinf/LIBERO-PRO.git	d1e11fb181b8544487d27742c0caa3a4d46452ad
+openpi	https://github.com/RLinf/openpi.git	a560f4dd8205b8423ecd4c8a0fabb5f54140b8a0
+RPent	https://github.com/RLinf/RPent.git	d3efb4fa62ca0f1b351c4d49a4d1233aa5ac4279
+sam3	https://github.com/RLinf/sam3.git	c1f6b1e83967c912f675d8975d437ccdc41e17d8

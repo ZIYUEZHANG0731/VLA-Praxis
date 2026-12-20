@@ -1,0 +1,18 @@
+{
+  "namespace": "public-workshop",
+  "tasks": [1, 8],
+  "teacher_tasks": [1, 8],
+  "acceptance": [[8, 2], [1, 6]],
+  "states": {
+    "DEV": [2, 6],
+    "SEL": [9],
+    "rehearsal": [3, 7],
+    "retention": [4, 8]
+  },
+  "repeats": {"DEV": [2], "SEL": [3], "rehearsal": [4], "retention": [5]},
+  "limits": {"swap": 180, "goal": 150, "spatial": 135, "teacher": 900},
+  "prefix_steps": [45, 25],
+  "wall_seconds": 480,
+  "selection_gap": 2,
+  "min_dev_successes": 1
+}

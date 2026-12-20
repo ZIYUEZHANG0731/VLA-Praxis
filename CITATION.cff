@@ -1,0 +1,17 @@
+cff-version: 1.2.0
+message: "If you use VLA Praxis in your research, please cite the software and identify the revision you used."
+title: "VLA Praxis"
+type: software
+authors:
+  - name: "ZIYUEZHANG0731"
+    website: "https://github.com/ZIYUEZHANG0731"
+version: "1.0.0"
+date-released: "2026-12-19"
+repository-code: "https://github.com/ZIYUEZHANG0731/VLA-Praxis"
+url: "https://ziyuezhang0731.github.io/VLA-Praxis/"
+license: MIT
+keywords:
+  - robot learning
+  - vision-language-action policies
+  - imitation learning
+  - continual learning
